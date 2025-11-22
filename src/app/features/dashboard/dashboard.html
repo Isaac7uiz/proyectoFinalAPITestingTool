@@ -1,0 +1,20 @@
+<div class="dashboard-layout">
+  <header class="app-header">
+    <h1>⚡ API Tester</h1>
+  </header>
+
+  <main class="workspace">
+    <!-- PANEL IZQUIERDO: EDITOR -->
+    <section class="panel left-panel">
+      <app-request-editor (requestSent)="handleRequest($event)"></app-request-editor>
+    </section>
+
+    <!-- PANEL DERECHO: VISOR -->
+    <section class="panel right-panel">
+      <app-response-viewer 
+        [response]="currentResponse" 
+        [loading]="isLoading">
+      </app-response-viewer>
+    </section>
+  </main>
+</div>

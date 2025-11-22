@@ -1,0 +1,98 @@
+.viewer-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ESTADOS VACÍOS / CARGANDO */
+.placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #94a3b8;
+  text-align: center;
+  gap: 15px;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* CONTENIDO DE RESPUESTA */
+.response-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 15px;
+}
+
+/* Barra de Estado (Status Bar) */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Colores dinámicos según éxito/error */
+.badge.success {
+  background-color: #dcfce7;
+  color: #15803d; /* Verde */
+}
+
+.badge.error {
+  background-color: #fee2e2;
+  color: #b91c1c; /* Rojo */
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-family: monospace;
+}
+
+/* Títulos */
+.response-tabs h3 {
+  font-size: 0.9rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 10px 0;
+}
+
+/* Bloque de Código (JSON) */
+.code-block {
+  flex: 1;
+  background-color: #1e293b; /* Fondo oscuro estilo IDE */
+  border-radius: 8px;
+  padding: 15px;
+  overflow: auto;
+  position: relative;
+}
+
+pre {
+  margin: 0;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 0.85rem;
+  color: #e2e8f0; /* Texto claro */
+  line-height: 1.5;
+}

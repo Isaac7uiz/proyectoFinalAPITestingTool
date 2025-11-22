@@ -1,0 +1,44 @@
+<div class="editor-container">
+  <!-- BARRA SUPERIOR: Método, URL, Botón Enviar -->
+  <div class="request-bar">
+    <select [(ngModel)]="request.method" class="method-select" [attr.data-method]="request.method">
+      <option *ngFor="let m of methods" [value]="m">{{ m }}</option>
+    </select>
+    
+    <input type="text" [(ngModel)]="request.url" placeholder="Ingresa la URL de la API" class="url-input">
+    
+    <button (click)="onSend()" class="send-btn">Enviar</button>
+  </div>
+
+  <!-- PESTAÑAS -->
+  <div class="tabs">
+    <button [class.active]="activeTab === 'HEADERS'" (click)="activeTab = 'HEADERS'">Headers ({{request.headers.length}})</button>
+    <button [class.active]="activeTab === 'BODY'" (click)="activeTab = 'BODY'">Body</button>
+  </div>
+
+  <!-- CONTENIDO DE PESTAÑAS -->
+  <div class="tab-content">
+    
+    <!-- SECCIÓN HEADERS -->
+    <div *ngIf="activeTab === 'HEADERS'" class="headers-section">
+      <div *ngFor="let header of request.headers; let i = index" class="header-row">
+        <input type="text" placeholder="Key" [(ngModel)]="header.key">
+        <input type="text" placeholder="Value" [(ngModel)]="header.value">
+        <button (click)="removeHeader(i)" class="icon-btn">🗑️</button>
+      </div>
+      <button (click)="addHeader()" class="add-btn">+ Agregar Header</button>
+    </div>
+
+    <!-- SECCIÓN BODY -->
+    <div *ngIf="activeTab === 'BODY'" class="body-section">
+      <div *ngIf="request.method === 'GET'" class="info-msg">
+        Las peticiones GET usualmente no tienen cuerpo.
+      </div>
+      <textarea 
+        [(ngModel)]="request.body" 
+        [disabled]="request.method === 'GET'"
+        placeholder='{ "key": "value" }'>
+      </textarea>
+    </div>
+  </div>
+</div>

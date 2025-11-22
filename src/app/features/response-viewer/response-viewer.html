@@ -1,0 +1,39 @@
+<div class="viewer-container">
+  
+  <!-- ESTADO: CARGANDO -->
+  <div *ngIf="loading" class="placeholder">
+    <div class="spinner"></div>
+    <p>Enviando petición...</p>
+  </div>
+
+  <!-- ESTADO: VACÍO (Inicial) -->
+  <div *ngIf="!response && !loading" class="placeholder">
+    <p> Ingresa una URL para visualizar la respuesta</p>
+  </div>
+
+  <!-- ESTADO: RESPUESTA RECIBIDA -->
+  <div *ngIf="response && !loading" class="response-content">
+    
+    <!-- Barra de Estado -->
+    <div class="status-bar">
+      <div class="badge" [class.success]="!response.error" [class.error]="response.error">
+        {{ response.status }} {{ response.statusText }}
+      </div>
+      <div class="meta">
+        <span class="time">⏱️ {{ response.time }} ms</span>
+        <!-- Aquí podrías agregar el tamaño en KB si quisieras calcularlo -->
+      </div>
+    </div>
+
+    <!-- Pestañas de Respuesta (Simplificado: Solo Body y Headers) -->
+    <div class="response-tabs">
+      <h3>Body</h3>
+      <!-- Si quisieras ver headers de respuesta, harías otra sección aquí -->
+    </div>
+
+    <!-- Cuerpo JSON -->
+    <div class="code-block">
+      <pre>{{ response.data | json }}</pre>
+    </div>
+  </div>
+</div>
